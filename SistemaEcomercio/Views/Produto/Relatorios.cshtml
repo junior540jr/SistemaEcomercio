@@ -1,0 +1,112 @@
+﻿@model ViewModelRelatorioCompleto
+
+@{
+    ViewData["Title"] = "Painel de Consultas";
+}
+
+<div class="container mt-4 mb-5 pb-5 text-white">
+    <h2 class="mb-4">Painel de Consultas</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+            <div class="card bg-secondary text-center p-3 shadow border-0 text-white">
+                <div class="text-light small fw-bold text-uppercase opacity-75">Valor Total do Estoque</div>
+                <h2 class="text-white fw-bold mt-2">@(((decimal)ViewBag.ValorTotalEstoque).ToString("C"))</h2>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card bg-secondary text-center p-3 shadow border-0 text-white">
+                <div class="text-light small fw-bold text-uppercase opacity-75">Total de Itens Físicos</div>
+                <h2 class="text-white fw-bold mt-2">@ViewBag.TotalItensFisicos <span class="fs-5 text-light opacity-75">unidades</span></h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card bg-dark border-secondary mb-4 shadow">
+        <div class="card-header bg-secondary fw-bold text-white border-secondary">
+            1ª Consulta: Produtos Ordenados pelo Mais Caro (Cadastre-se + Projeção)
+        </div>
+        <div class="card-body p-0 bg-dark">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover m-0 align-middle border-secondary">
+                    <thead>
+                        <tr class="table-active">
+                            <th class="ps-3 text-light">Nome do Produto</th>
+                            <th class="text-light">Categoria</th>
+                            <th class="text-end pe-3 text-light">Preço Unitário</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ProdutosRelatorio)
+                        {
+                            <tr style="background-color: #2c3034;">
+                                <td class="text-white fw-semibold ps-3">@item.NomeProduto</td>
+                                <td><span class="badge bg-dark border border-secondary text-light">@item.NomeCategoria</span></td>
+                                <td class="text-end text-info fw-bold pe-3">@item.PrecoProduto.ToString("C")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card bg-dark border-secondary mb-4 shadow">
+        <div class="card-header bg-secondary fw-bold text-white border-secondary">
+            2ª Consulta: Funções de Agregação (Sumário Geral do Estoque)
+        </div>
+        <div class="card-body p-0 bg-dark">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover m-0 align-middle border-secondary">
+                    <thead>
+                        <tr class="table-active">
+                            <th class="ps-3 text-light w-75">Métrica do Sistema</th>
+                            <th class="text-end pe-3 text-light w-25">Valor Consolidado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background-color: #2c3034;">
+                            <td class="text-white ps-3">Capital Total Investido em Produtos (Preço * Estoque)</td>
+                            <td class="text-end text-success fw-bold pe-3">@(((decimal)ViewBag.ValorTotalEstoque).ToString("C"))</td>
+                        </tr>
+                        <tr style="background-color: #2c3034;">
+                            <td class="text-white ps-3">Volume de Unidades Físicas Armazenadas</td>
+                            <td class="text-end text-light font-monospace fw-semibold pe-3">@ViewBag.TotalItensFisicos un</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card bg-dark border-secondary mb-4 shadow">
+        <div class="card-header bg-secondary fw-bold text-white border-secondary">
+            3ª Consulta: Média de Preço por Categoria (Apenas Médias > R$ 100,00)
+        </div>
+        <div class="card-body p-0 bg-dark">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover m-0 align-middle border-secondary">
+                    <thead>
+                        <tr class="table-active">
+                            <th class="w-50 ps-3 text-light">Categoria</th>
+                            <th class="w-25 text-center text-light">Quantidade de Itens Ativos</th>
+                            <th class="w-25 text-end pe-3 text-light">Preço Médio da Categoria</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.CategoriasRelatorio)
+                        {
+                            <tr style="background-color: #2c3034;">
+                                <td class="text-white fw-bold ps-3">@item.NomeCategoria</td>
+                                <td class="text-center text-white font-monospace fw-semibold">@item.QuantidadeProdutos</td>
+                                <td class="text-end text-warning fw-bold pe-3">@item.PrecoMedio.ToString("C")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="clearfix"></div>
+</div>

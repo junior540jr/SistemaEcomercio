@@ -1,0 +1,54 @@
+@model SistemaEcomercio.Models.Cliente
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4 class="mt-4">Lista de Produtos Favoritados</h4>
+    @if (Model.ProdutosFavoritos != null && Model.ProdutosFavoritos.Any())
+    {
+        <ul class="list-group mt-2">
+            @foreach (var produto in Model.ProdutosFavoritos)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span><strong>@produto.Nome</strong></span>
+                    <span class="badge bg-primary rounded-pill">@produto.Preco.ToString("C")</span>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <div class="alert alert-warning mt-2">Este cliente ainda não favoritou nenhum produto.</div>
+    }
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Nome)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Nome)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Email)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ProdutosFavoritos)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ProdutosFavoritos)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

@@ -1,0 +1,53 @@
+
+body {
+    background-color: #1e1e24 !important; 
+    color: #f0f0f0 !important; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+label, .form-label, th, td, h1, h2, h3, h4, h5, h6, .text-dark {
+    color: #ffffff !important;
+}
+
+.text-muted, .text-secondary {
+    color: #b0b3b8 !important;
+}
+
+.navbar, .bg-white {
+    background-color: #111112 !important;
+    border-bottom: 1px solid #3a3b3c !important;
+}
+
+.navbar-brand, .nav-link {
+    color: #ffffff !important;
+}
+
+    .nav-link:hover {
+        color: #4e73df !important; 
+    }
+
+.text-center.my-4 {
+    background: linear-gradient(180deg, rgba(30, 30, 36, 0.65) 0%, rgba(42, 43, 46, 0.85) 100%), url('.text-center.my-4 { background: linear-gradient(180deg, rgba(30, 30, 36, 0.65) 0%, rgba(42, 43, 46, 0.85) 100%), url('../banner-mustang.webp') no-repeat center center;
+    background-size: cover;
+    padding: 80px 20px; 
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    margin-bottom: 40px;
+    border: 1px solid #3a3b3c;
+}') no-repeat center center;
+    background-size: cover;
+    padding: 80px 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    margin-bottom: 40px;
+    border: 1px solid #3a3b3c;
+}
+
+
+.d-flex .btn-outline-light:hover {
+    transform: translateY(-3px);
+    background-color: #2a2b2e !important;
+    border-color: #4e73df !important;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4) !important;
+}

@@ -1,0 +1,42 @@
+﻿@{
+
+    ViewData["Title"] = "Home Page";
+
+}
+<!-- SEÇÃO DE ACESSOS RÁPIDOS / CONSULTAS (MAIORES E CENTRALIZADOS) -->
+<div class="row justify-content-center mb-5 text-center">
+    <div class="col-md-10">
+        <h4 class="text-secondary mb-4 fw-semibold"><i class="bi bi-speedometer2 me-2"></i>Painel de Controle</h4>
+
+        <!-- d-flex centralizado com gap maior -->
+        <div class="d-flex justify-content-center gap-4 flex-wrap">
+
+            <!-- Atalho para Clientes Cadastrados (Versão Max) -->
+            <a asp-controller="Cliente" asp-action="Index" class="btn btn-outline-light p-4 shadow d-flex align-items-center gap-4 border-secondary bg-dark-subtle" style="border-radius: 15px; min-width: 320px; transition: 0.3s;">
+                <!-- Círculo e Ícone maiores (width/height 65px e fs-2) -->
+                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 65px; height: 65px; min-width: 65px;">
+                    <i class="bi bi-people-fill fs-2"></i>
+                </div>
+                <div class="text-start">
+                    <!-- Texto maior (fs-4) -->
+                    <span class="d-block fw-bold text-white fs-4">Clientes</span>
+                    <span class="text-muted small">Pesquisar cadastros</span>
+                </div>
+            </a>
+
+            <!-- Atalho para Produtos Cadastrados (Versão Max) -->
+            <a asp-controller="Produto" asp-action="Index" class="btn btn-outline-light p-4 shadow d-flex align-items-center gap-4 border-secondary bg-dark-subtle" style="border-radius: 15px; min-width: 320px; transition: 0.3s;">
+                <!-- Círculo e Ícone maiores (width/height 65px e fs-2) -->
+                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 65px; height: 65px; min-width: 65px;">
+                    <i class="bi bi-car-front-fill fs-2"></i>
+                </div>
+                <div class="text-start">
+                    <!-- Texto maior (fs-4) -->
+                    <span class="d-block fw-bold text-white fs-4">Produtos</span>
+                    <span class="text-muted small">Gerenciar o estoque</span>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</div>
